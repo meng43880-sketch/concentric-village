@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#18201b">
+  <title>Концентрическая деревня · 3D</title>
+  <link rel="stylesheet" href="./plain.css">
+  <script type="importmap">{"imports":{"three":"./vendor/build/three.module.min.js","three/addons/":"./vendor/examples/jsm/"}}</script>
+</head>
+<body>
+  <main class="viewer" id="viewer">
+    <div class="viewport" id="viewport" aria-label="Интерактивная модель деревни"></div>
+    <div class="load" id="load" role="status" aria-live="polite">
+      <span class="sr-only" id="load-title">Загрузка модели</span>
+      <progress id="progress" aria-label="Загрузка модели"></progress>
+      <button id="retry" type="button" hidden>Попробовать снова</button>
+    </div>
+    <div class="tools" aria-label="Приближение">
+      <button data-zoom=".8" aria-label="Приблизить" disabled>+</button>
+      <button data-zoom="1.25" aria-label="Отдалить" disabled>−</button>
+      <button id="fullscreen" aria-label="Полноэкранный режим" hidden>Экран</button>
+    </div>
+    <footer>
+      <nav aria-label="Ракурс">
+        <button data-view="overview" aria-pressed="true" disabled>Общий вид</button>
+        <button data-view="plaza" aria-pressed="false" disabled>Площадь</button>
+        <button data-view="plan" aria-pressed="false" disabled>Сверху</button>
+      </nav>
+    </footer>
+  </main>
+  <script type="module" src="./viewer.js?v=polyhaven1"></script>
+</body>
+</html>
