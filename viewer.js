@@ -32,7 +32,7 @@ function tuneMaps(material) {
   for (const map of [material.map,material.normalMap,material.roughnessMap,material.metalnessMap,material.aoMap]) {
     if (map) map.anisotropy = sharpness;
   }
-  if (material.alphaTest>0) material.alphaToCoverage = true;
+  if (material.alphaTest>0 && !material.userData.hardAlphaMask) material.alphaToCoverage = true;
 }
 
 function treeDetail(asset, matrices) {
@@ -60,7 +60,7 @@ function treeDetail(asset, matrices) {
     });
     return {capacity,parts};
   });
-  treeBatches.push({ entries, levels });
+  treeBatches.push({ entries, levels, farPixels:asset.userData.far_lod_pixels ?? 20 });
 }
 
 function setTreeDetail() {
@@ -75,7 +75,7 @@ function setTreeDetail() {
       if (!treeFrustum.intersectsSphere(treeSphere)) continue;
       const size=tree.height*pixelsAtOneUnit/Math.max(1,tree.center.distanceTo(camera.position));
       if (size>66) near.push({tree,size});
-      else if (size>20) mid.push({tree,size});
+      else if (size>group.farPixels) mid.push({tree,size});
       else far.push(tree);
     }
     near.sort((a,b)=>b.size-a.size);
@@ -186,10 +186,10 @@ async function load() {
   reset('overview');
   const gltfLoader = new GLTFLoader();
   const [gltf,map] = await Promise.all([
-    gltfLoader.loadAsync('./village-plain.glb?v=polyhaven1', event=>{
+    gltfLoader.loadAsync('./village-plain.glb?v=fir-linden-39e5251e54a5', event=>{
       if (event.lengthComputable) byId('progress').value=event.loaded/event.total;
     }),
-    fetch('./placements-plain.json?v=polyhaven1').then(r=>{if(!r.ok) throw new Error('Placements unavailable'); return r.json();}),
+    fetch('./placements-plain.json?v=fir-linden-39e5251e54a5').then(r=>{if(!r.ok) throw new Error('Placements unavailable'); return r.json();}),
   ]);
   mountAssets(gltf,map);
   loaded=true;
